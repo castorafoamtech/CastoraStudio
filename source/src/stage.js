@@ -1,0 +1,39 @@
+import * as T from 'three';
+export const MOODS={
+ harbour:{name:'Harbour morning',top:'#6F8FA6',mid:'#B9C7CC',low:'#F0D3AE',ground:'#A7A9A6',fog:'#C9CFCF',sun:'#FFE2BC',sunI:3.3,sky:1.15,dir:[5.4,6.6,9],far:['#5E7C90','#7A6A60','#6C8174','#8B7460','#77838B']},
+ golden:{name:'Golden hour',top:'#5B7391',mid:'#C7B9B4',low:'#F3C08E',ground:'#A6A19C',fog:'#D6C3B4',sun:'#FFCE9C',sunI:3.5,sky:1,dir:[6.5,3.7,8],far:['#5A5F70','#7D5F55','#6B6462','#8A6350','#5F6673']},
+ studio:{name:'Clean studio',top:'#8FA3B1',mid:'#C3CDD2',low:'#D9DFE1',ground:'#B9C2C6',fog:'#CAD3D7',sun:'#FFF6EA',sunI:2.9,sky:1.2,dir:[4,9,7],far:null}};
+export function createStage(){
+ const scene=new T.Scene();const cam=new T.PerspectiveCamera(32,1,.05,400);
+ const skyU={top:{value:new T.Color()},mid:{value:new T.Color()},low:{value:new T.Color()},sun:{value:new T.Vector3()},sc:{value:new T.Color()},t:{value:0},clouds:{value:1}};
+ const skyM=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:skyU,vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec3 d;uniform vec3 top,mid,low,sun,sc;uniform float t,clouds;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){return n(p)*.5+n(p*2.1+3.)*.27+n(p*4.3+7.)*.15+n(p*8.7)*.08;}
+  void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(low,mid,smoothstep(0.,.17,y));c=mix(c,top,smoothstep(.12,.62,y));vec2 p=v.xz/(y+.13);float k=smoothstep(.46,.8,fb(p*vec2(.55,1.25)+vec2(t*.012,0.)))*smoothstep(.02,.2,y)*clouds;c=mix(c,mix(vec3(1.),low,.45),k*.5);float s=max(dot(v,sun),0.);c+=sc*(pow(s,7.)*.16+pow(s,90.)*.4)*clouds;gl_FragColor=vec4(c,1.);
+  #include <colorspace_fragment>
+  }`});
+ const sky=new T.Mesh(new T.SphereGeometry(190,32,20),skyM);sky.frustumCulled=false;scene.add(sky);
+ const sun=new T.DirectionalLight(0xffffff,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.018;sun.shadow.radius=5;scene.add(sun,sun.target);
+ const hemi=new T.HemisphereLight(0xffffff,0xa09a90,.9);scene.add(hemi);
+ // ground: poured concrete with yard paint
+ const gc=document.createElement('canvas');gc.width=gc.height=1024;const x=gc.getContext('2d');let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;x.fillStyle='#f2f2f0';x.fillRect(0,0,1024,1024);for(let i=0;i<5200;i++){x.globalAlpha=.03;x.fillStyle=r()>.5?'#fff':'#8b8a86';const a=3+Math.pow(r(),3)*60;x.beginPath();x.ellipse(r()*1024,r()*1024,a,a*(.3+r()*.7),r()*3,0,7);x.fill()}x.globalAlpha=.3;x.strokeStyle='#77756f';x.lineWidth=2.5;for(const q of[0,512]){x.beginPath();x.moveTo(q,0);x.lineTo(q,1024);x.moveTo(0,q);x.lineTo(1024,q);x.stroke()}x.globalAlpha=1;
+ const gt=new T.CanvasTexture(gc);gt.wrapS=gt.wrapT=T.RepeatWrapping;gt.repeat.set(26,26);gt.anisotropy=8;gt.colorSpace=T.SRGBColorSpace;
+ const gm=new T.MeshStandardMaterial({map:gt,roughness:.78,metalness:.04});const ground=new T.Mesh(new T.CircleGeometry(170,48),gm);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const lineM=new T.MeshStandardMaterial({color:0xe9a24c,roughness:.8,transparent:true,opacity:.75,polygonOffset:true,polygonOffsetFactor:-1});const lines=new T.Group();for(const z of[-3.1,3.1]){const l=new T.Mesh(new T.PlaneGeometry(70,.12),lineM);l.rotation.x=-Math.PI/2;l.position.set(0,.003,z);l.receiveShadow=true;lines.add(l)}scene.add(lines);
+ // yard: container stacks and quay cranes
+ const cc=document.createElement('canvas');cc.width=256;cc.height=32;const y=cc.getContext('2d');for(let i=0;i<32;i++){const g=y.createLinearGradient(i*8,0,i*8+8,0);g.addColorStop(0,'#fff');g.addColorStop(.45,'#d8d8d8');g.addColorStop(.55,'#9c9c9c');g.addColorStop(.9,'#c8c8c8');g.addColorStop(1,'#fff');y.fillStyle=g;y.fillRect(i*8,0,8,32)}y.fillStyle='rgba(40,40,40,.25)';y.fillRect(0,0,256,2);y.fillRect(0,30,256,2);
+ const ct=new T.CanvasTexture(cc);ct.colorSpace=T.SRGBColorSpace;ct.anisotropy=4;const yard=new T.Group();scene.add(yard);const stM=new T.MeshStandardMaterial({map:ct,roughness:.7,metalness:.1});
+ const slots=[];const col=(x0,z,rows,len,rot)=>{for(let k=0;k<rows;k++)slots.push([x0,1.3+k*2.6,z,len,rot])};
+ for(let i=-7;i<=7;i++){if(Math.abs(i)<1)continue;if(i%3)col(i*7.1,-24-(r()*1.5),1+(r()*2.2|0),6.06,0)}for(let i=-9;i<=9;i++)col(i*13+r()*2,-40-r()*4,(i%4?1:0)+(r()*3.2|0),12.19,0);
+ for(let i=0;i<7;i++){col(-27-r()*2,-19+i*3.3,1+(r()*2.4|0),6.06,0);col(-41,-22+i*4.3,1+(r()*3|0),12.19,0);col(30+r(),-26+i*3.1,(i>3?0:1)+(r()*2|0),6.06,0)}
+ const inst=new T.InstancedMesh(new T.BoxGeometry(1,2.55,2.4),stM,slots.length);const m4=new T.Matrix4(),q=new T.Quaternion();slots.forEach((k,i)=>{m4.compose(new T.Vector3(k[0],k[1],k[2]),q.setFromEuler(new T.Euler(0,k[4],0)),new T.Vector3(k[3],1,1));inst.setMatrixAt(i,m4)});inst.castShadow=false;inst.receiveShadow=true;inst.frustumCulled=false;yard.add(inst);
+ const crM=new T.MeshStandardMaterial({color:0x7d95a4,roughness:.8});const cranes=new T.Group();const b=(w,h,d,x,y,z,g)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),crM);m.position.set(x,y,z);g.add(m);return m};
+ for(const cx of[-46,-8,34]){const g=new T.Group();for(const a of[-6,6])for(const d of[-7,7])b(1.1,30,1.1,a,15,d,g);b(13,1.4,1.2,0,28,-7,g);b(13,1.4,1.2,0,28,7,g);b(13,1.2,1.2,0,9,7,g);b(2.2,2,58,-1,31,10,g);b(1,17,1,-1,39,-4,g);const l=b(.5,.5,34,-1,40,12,g);l.rotation.x=.42;const l2=b(.4,.4,24,-1,40,-14,g);l2.rotation.x=-.6;b(3,2.6,4,-1,29,14,g);b(1.2,1.2,.6,-1,20,14,g);g.position.set(cx*1.5,0,-84);g.scale.setScalar(.62);cranes.add(g)}yard.add(cranes);
+ // foreground stacks used only while filming
+ const fore=new T.Group();fore.visible=false;scene.add(fore);const fm=[];for(let i=0;i<6;i++){const m=new T.Mesh(new T.BoxGeometry(6.06,2.55,2.4),stM.clone());m.castShadow=true;fore.add(m);fm.push(m)}
+ let env=null;const st={scene,cam,sun,fore,fm,yard,cranes,lines,skyU,mood:'harbour',
+  apply(name,renderer){const k=MOODS[name];st.mood=name;skyU.top.value.set(k.top);skyU.mid.value.set(k.mid);skyU.low.value.set(k.low);skyU.sc.value.set(k.sun);skyU.sun.value.set(...k.dir).normalize();skyU.clouds.value=k.far?1:0;scene.fog=new T.Fog(new T.Color(k.fog),k.far?24:18,k.far?125:70);gm.color.set(k.ground);sun.color.set(k.sun);sun.intensity=k.sunI;st.dir=new T.Vector3(...k.dir);hemi.intensity=.75*k.sky;hemi.color.set(k.mid);hemi.groundColor.set(k.ground);yard.visible=!!k.far;lines.visible=!!k.far;
+   if(k.far)slots.forEach((_,i)=>inst.setColorAt(i,new T.Color(k.far[(i*7+(i>>2))%k.far.length]))),inst.instanceColor.needsUpdate=true;fm.forEach((m,i)=>m.material.color.set((k.far||['#8a98a0'])[i%(k.far||[1]).length]));
+   const p=new T.PMREMGenerator(renderer),es=new T.Scene();const sk=new T.Mesh(sky.geometry,skyM);es.add(sk);const card=(c,i,w,h,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};card('#ffffff',6,70,16,10,45,50);card('#f4f8fb',5,22,30,60,22,10);card(k.sun,4,20,26,-50,30,45);card('#dfeaf0',2.4,14,60,70,20,-20);const fl=new T.Mesh(new T.CircleGeometry(150,32),new T.MeshBasicMaterial({color:new T.Color(k.ground).multiplyScalar(.7)}));fl.rotation.x=-Math.PI/2;fl.position.y=-3;es.add(fl);
+   if(env)env.dispose();env=p.fromScene(es,.02,.1,400);scene.environment=env.texture;scene.environmentIntensity=.66;p.dispose()},
+  frame(L,H){const R=Math.max(L*.62,3.2)+1.2;const s=sun.shadow.camera;s.left=-R;s.right=R;s.top=R;s.bottom=-R;s.near=.5;s.far=60;s.updateProjectionMatrix();sun.position.copy(st.dir).normalize().multiplyScalar(26).add(new T.Vector3(0,H/2,0));sun.target.position.set(0,H/2,0);sun.target.updateMatrixWorld()}};
+ return st}

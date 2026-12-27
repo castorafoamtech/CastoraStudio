@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Castora Container Studio</title><meta name="claude:search" content="Interactive 3D container configurator by Castora Foam Tech. Pick a container type, add a client logo or name, take corner castings and door lock parts apart and fit them again, change part sizes, then download a branded image, spec sheet or video.">
+<meta name="description" content="Build a client's container in 3D, fit Castora corner castings and door locking parts, and download branded images and video.">
+<meta name="theme-color" content="#14263b">
+<meta property="og:title" content="Castora Container Studio">
+<meta property="og:description" content="Build a client's container in 3D with Castora parts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l13 7v14l-13 7L3 23V9z' fill='%2314263b'/%3E%3Cellipse cx='16' cy='10' rx='6' ry='2.6' fill='%23d9741a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading">
+<div id="stage"><canvas id="gl" aria-label="3D container model"></canvas><canvas id="over" aria-hidden="true"></canvas></div>
+<div id="tip" hidden></div>
+<div id="near" hidden>Let go to fit it in place</div>
+
+<header id="top">
+  <div class="brand"><img id="logo" alt="Castora Foam Tech" width="132" height="44"><span>Container Studio</span></div>
+  <div class="acts">
+    <button class="btn quiet" id="bOpen" title="Open a saved project">Open</button>
+    <button class="btn quiet" id="bSave" title="Save this project to your computer">Save</button>
+    <button class="btn light" id="bImage">Make image</button>
+    <button class="btn solid" id="bVideo">Make video</button>
+  </div>
+</header>
+
+<aside id="panel" aria-label="Setup">
+  <button id="grab" aria-label="Show or hide the setup panel"><i></i></button>
+  <nav id="tabs" role="tablist">
+    <button role="tab" data-t="box" aria-selected="true">Container</button>
+    <button role="tab" data-t="brand">Branding</button>
+    <button role="tab" data-t="parts">Parts</button>
+    <button role="tab" data-t="need">Enquiry</button>
+  </nav>
+  <div id="pages">
+    <section data-p="box">
+      <div id="groups" class="chips"></div>
+      <div id="boxes"></div>
+      <h3>Size and doors</h3>
+      <div class="grid3" id="dims"></div>
+      <div id="doors"></div>
+      <p class="hint" id="boxNote"></p>
+    </section>
+    <section data-p="brand" hidden>
+      <label class="f"><span>Client name</span><input id="client" maxlength="40" placeholder="e.g. Shree Logistics" autocomplete="off"></label>
+      <label class="f"><span>Line under the name</span><input id="tagline" maxlength="60" placeholder="Optional" autocomplete="off"></label>
+      <div id="drop" tabindex="0" role="button" aria-label="Upload client logo"><div id="dropIn"><b>Add the client's logo</b><span>Drop a PNG, JPG or SVG here, or tap to choose</span></div><img id="logoPrev" alt="Client logo" hidden></div>
+      <input type="file" id="logoFile" accept="image/*" hidden>
+      <div class="row between" id="logoOpts" hidden><label class="ck"><input type="checkbox" id="cutBg"> Remove plain background</label><button class="link" id="logoX">Remove logo</button></div>
+      <div class="f" id="modeWrap" hidden><span>Show on container</span><div class="seg" id="brandMode"><button data-v="both">Logo and name</button><button data-v="logo">Logo</button><button data-v="name">Name</button></div></div>
+      <div class="f"><span>Print colour</span><div class="seg" id="ink"><button data-v="auto">Automatic</button><button data-v="white">White</button><button data-v="dark">Navy</button></div></div>
+      <label class="f"><span>Size on the side wall</span><input type="range" id="logoScale" min=".4" max="1.4" step=".02"></label>
+      <label class="ck"><input type="checkbox" id="flat"> Flat panel behind the branding</label>
+      <h3>Container colour</h3>
+      <div id="sw"></div>
+      <h3>Place</h3>
+      <div class="seg" id="mood"></div>
+    </section>
+    <section data-p="parts" hidden>
+      <div class="seg" id="scope"><button data-v="all">Full set</button><button data-v="corner">Corner castings</button><button data-v="lock">Door locking set</button></div>
+      <div class="row between"><label class="ck"><input type="checkbox" id="spot"> Light up Castora parts</label><button class="link" id="csv">Download list</button></div>
+      <div id="plist"></div>
+      <p class="hint">Tap a picture to see the part on the container and change its size. Switch off parts someone else supplies.</p>
+    </section>
+    <section data-p="need" hidden>
+      <label class="f"><span>Paste the client's message</span><textarea id="req" rows="5" placeholder="e.g. Need 50 nos 40 ft high cube containers, blue, with corner castings and complete door locking sets. Delivery in 8 weeks."></textarea></label>
+      <button class="btn solid wide" id="bRead">Set up the container from this</button>
+      <div id="readOut"></div>
+      <h3>Order details</h3>
+      <div class="grid2"><label class="f"><span>Number of containers</span><input type="number" id="qty" min="1" max="100000" inputmode="numeric"></label><label class="f"><span>Casting steel grade</span><input id="grade" list="grades" placeholder="Not stated"><datalist id="grades"><option>SCW480</option><option>SCW490</option></datalist></label></div>
+      <label class="f"><span>Delivery</span><input id="delivery" placeholder="Not stated"></label>
+    </section>
+  </div>
+</aside>
+
+<aside id="card" hidden aria-label="Selected part"></aside>
+
+<div id="dock">
+  <div class="seg" id="mode"><button data-v="look">Look around</button><button data-v="build">Move parts</button></div>
+  <div class="dk" id="lookBar">
+    <label class="sl" id="slDoor"><span>Doors</span><input type="range" id="rDoor" min="0" max="1" step=".005" value="0"></label>
+    <label class="sl"><span>Spread out</span><input type="range" id="rEx" min="0" max="1" step=".005" value="0"></label>
+    <button class="tg" id="bLab" aria-pressed="false">Labels</button>
+  </div>
+  <div class="dk" id="buildBar" hidden>
+    <button class="tg" id="bOff">Take it all apart</button><button class="tg" id="bStep">Build step by step</button><button class="tg" id="bOn">Fit everything</button><span id="count"></span>
+  </div>
+  <div class="views" id="views"><button data-v="hero">Whole</button><button data-v="doors">Doors</button><button data-v="lock">Lock</button><button data-v="casting">Casting</button><button data-v="side">Side</button><button data-v="top">Top</button></div>
+</div>
+
+<dialog id="dlg"><div id="dlgIn"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="load"><img id="loadMark" alt=""><p>Setting up the yard</p></div>
+<noscript>This studio needs JavaScript.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
