@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Castora Container Studio</title><meta name="claude:search" content="Interactive 3D container configurator by Castora Foam Tech. Pick a container type, add a client logo or name, take corner castings and door lock parts apart and fit them again, change part sizes, then download a branded image, spec sheet or video.">
 <meta name="description" content="Build a client's container in 3D, fit Castora corner castings and door locking parts, and download branded images and video.">
-<meta name="theme-color" content="#14263b">
+<meta name="theme-color" content="#10284F">
 <meta property="og:title" content="Castora Container Studio">
 <meta property="og:description" content="Build a client's container in 3D with Castora parts.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l13 7v14l-13 7L3 23V9z' fill='%2314263b'/%3E%3Cellipse cx='16' cy='10' rx='6' ry='2.6' fill='%23d9741a'/%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
 <div id="near" hidden>Let go to fit it in place</div>
 
 <header id="top">
-  <div class="brand"><img id="logo" alt="Castora Foam Tech" width="132" height="44"><span>Container Studio</span></div>
+  <div class="brand"><i class="s1"></i><i class="s2"></i><i class="s3"></i><div class="plate"><img id="logo" alt="Castora Foam Tech" width="132" height="44"><span>Container Studio</span></div></div>
   <div class="acts">
     <button class="btn quiet" id="bOpen" title="Open a saved project">Open</button>
     <button class="btn quiet" id="bSave" title="Save this project to your computer">Save</button>
@@ -29,10 +29,10 @@
 <aside id="panel" aria-label="Setup">
   <button id="grab" aria-label="Show or hide the setup panel"><i></i></button>
   <nav id="tabs" role="tablist">
-    <button role="tab" data-t="box" aria-selected="true">Container</button>
-    <button role="tab" data-t="brand">Branding</button>
-    <button role="tab" data-t="parts">Parts</button>
-    <button role="tab" data-t="need">Enquiry</button>
+    <button role="tab" data-t="box" aria-selected="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11l13 5v10L3 20z" fill="#FFC22E"/><path d="M16 16l13-6v10l-13 6z" fill="#F77F1E"/><path d="M3 11l13-6 13 5-13 6z" fill="#FFF1D8"/><path d="M20 15.200l2-.95v9.7l-2 .95zM24.500 13.100l2-.95v9.700l-2 .95z" fill="#10284F"/></svg><span>Container</span></button>
+    <button role="tab" data-t="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7l16-4 8 3-16 4.500z" fill="#FFD9D2"/><path d="M4 7l8 3.500v7L4 14z" fill="#FFC22E"/><path d="M12 10.500L28 6v7l-16 4.500z" fill="#fff"/><path d="M18 16l4-1.200V19l-4 1.200z" fill="#10284F"/><path d="M17 20l6-1.700V29l-6 1.200z" fill="#FFC22E"/></svg><span>Branding</span></button>
+    <button role="tab" data-t="parts"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10l13 6v13L3 22z" fill="#FFC22E"/><path d="M16 16l13-6v12l-13 7z" fill="#fff"/><path d="M3 10l13-6 13 6-13 6z" fill="#FFE7B8"/><path d="M10 10l6-2.600L22 10l-6 2.700z" fill="#10284F"/><path d="M19.500 18.500l6-2.800v5l-6 2.900z" fill="#10284F"/><path d="M6.500 15l5 2.300v5l-5-2.400z" fill="#C75A0B"/></svg><span>Parts</span></button>
+    <button role="tab" data-t="need"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8l13 5v14L3 21z" fill="#BDF0E6"/><path d="M16 13l13-5v13l-13 6z" fill="#fff"/><path d="M3 8l13-5 13 5-13 5z" fill="#FFC22E"/><path d="M19 15.800l7-2.700v1.900l-7 2.700zM19 19.600l5-1.900v1.900l-5 1.900z" fill="#10284F"/></svg><span>Enquiry</span></button>
   </nav>
   <div id="pages">
     <section data-p="box">
@@ -54,14 +54,18 @@
       <label class="f"><span>Size on the side wall</span><input type="range" id="logoScale" min=".4" max="1.4" step=".02"></label>
       <label class="ck"><input type="checkbox" id="flat"> Flat panel behind the branding</label>
       <h3>Container colour</h3>
-      <div id="sw"></div>
+      <div id="sw" class="sws"></div>
+      <h3>Paint design</h3>
+      <div class="tiles" id="livery"></div>
+      <div class="f" id="accWrap"><span>Second colour</span><div id="acc" class="sws"></div></div>
       <h3>Place</h3>
-      <div class="seg" id="mood"></div>
+      <div class="tiles" id="mood"></div>
     </section>
     <section data-p="parts" hidden>
       <div class="seg" id="scope"><button data-v="all">Full set</button><button data-v="corner">Corner castings</button><button data-v="lock">Door locking set</button></div>
-      <div class="row between"><label class="ck"><input type="checkbox" id="spot"> Light up Castora parts</label><button class="link" id="csv">Download list</button></div>
+      <div class="row between"><label class="ck"><input type="checkbox" id="codeOn"> Colour key when spread out</label><button class="link" id="csv">Download list</button></div>
       <div id="plist"></div>
+      <label class="ck"><input type="checkbox" id="spot"> Light up Castora parts on the container</label>
       <p class="hint">Tap a picture to see the part on the container and change its size. Switch off parts someone else supplies.</p>
     </section>
     <section data-p="need" hidden>
@@ -92,7 +96,7 @@
 
 <dialog id="dlg"><div id="dlgIn"></div></dialog>
 <div id="toast" role="status"></div>
-<div id="load"><img id="loadMark" alt=""><p>Setting up the yard</p></div>
+<div id="load"><svg viewBox="0 0 230 190" aria-hidden="true"><g class="lb" style="animation-delay:0.0s"><path d="M20 104l60 24v40l-60-24z" fill="#0FA89B"/><path d="M80 128l34-17v40l-34 17z" fill="#0B7F75"/><path d="M20 104l34-17 60 24-34 17z" fill="#5AD3C8"/></g><g class="lb" style="animation-delay:0.16s"><path d="M114 104l60 24v40l-60-24z" fill="#1B5FD0"/><path d="M174 128l34-17v40l-34 17z" fill="#13439A"/><path d="M114 104l34-17 60 24-34 17z" fill="#6E9FF0"/></g><g class="lb" style="animation-delay:0.32s"><path d="M67 60l60 24v40l-60-24z" fill="#F77F1E"/><path d="M127 84l34-17v40l-34 17z" fill="#C75A0B"/><path d="M67 60l34-17 60 24-34 17z" fill="#FFB169"/></g><g class="lb" style="animation-delay:0.48s"><path d="M67 18l60 24v40l-60-24z" fill="#EF4B36"/><path d="M127 42l34-17v40l-34 17z" fill="#B92F1E"/><path d="M67 18l34-17 60 24-34 17z" fill="#FF8D7C"/></g></svg><img id="loadMark" alt=""><p>Setting up the yard</p></div>
 <noscript>This studio needs JavaScript.</noscript>
 <script src="app.js"></script>
 </body>

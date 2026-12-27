@@ -1,29 +1,29 @@
 // All sizes in millimetres. Containers: external length × width × height.
 const end = (leaves=2,bars=2,hinges=4)=>({leaves,bars,hinges});
 export const CONTAINERS = [
- {id:'gp20',name:'20 ft standard',group:'Dry',L:6058,W:2438,H:2591,iso:'22G1',kind:'box',doors:{rear:end()},vents:2,colour:'#2F6690',note:'2 doors, 2 lock bars and 4 hinges per door'},
- {id:'hc20',name:'20 ft high cube',group:'Dry',L:6058,W:2438,H:2896,iso:'25G1',kind:'box',doors:{rear:end()},vents:2,colour:'#2F6690'},
- {id:'gp40',name:'40 ft standard',group:'Dry',L:12192,W:2438,H:2591,iso:'42G1',kind:'box',doors:{rear:end()},vents:4,colour:'#9C4A2F'},
- {id:'hc40',name:'40 ft high cube',group:'Dry',L:12192,W:2438,H:2896,iso:'45G1',kind:'box',doors:{rear:end()},vents:4,colour:'#2F6690'},
- {id:'hc45',name:'45 ft high cube',group:'Dry',L:13716,W:2438,H:2896,iso:'L5G1',kind:'box',doors:{rear:end()},vents:4,mid:true,colour:'#3E6B5A',note:'8 corner castings plus 8 intermediate castings at the 40 ft position'},
- {id:'gp10',name:'10 ft standard',group:'Dry',L:2991,W:2438,H:2591,iso:'12G1',kind:'box',doors:{rear:end()},vents:2,colour:'#C2612C'},
- {id:'dd20',name:'20 ft double door',group:'Special',L:6058,W:2438,H:2591,iso:'22G1',kind:'box',doors:{rear:end(),front:end()},vents:2,colour:'#C2612C',note:'Doors at both ends, so the locking set doubles'},
- {id:'os20',name:'20 ft open side',group:'Special',L:6058,W:2438,H:2591,iso:'22G1',kind:'box',doors:{rear:end(),right:end(4,2,4)},fold:true,vents:0,colour:'#3E6B5A',note:'Rear doors plus 4 folding side doors'},
- {id:'os40',name:'40 ft open side HC',group:'Special',L:12192,W:2438,H:2896,iso:'45G1',kind:'box',doors:{rear:end(),right:end(4,3,4)},fold:true,vents:0,colour:'#2F6690',note:'Side doors carry 3 lock bars each'},
- {id:'ot20',name:'20 ft open top',group:'Special',L:6058,W:2438,H:2591,iso:'22U1',kind:'box',top:'tarp',doors:{rear:end()},vents:0,colour:'#5A6B78'},
- {id:'ot40',name:'40 ft open top',group:'Special',L:12192,W:2438,H:2591,iso:'42U1',kind:'box',top:'tarp',doors:{rear:end()},vents:0,colour:'#5A6B78'},
- {id:'hh20',name:'20 ft half height',group:'Special',L:6058,W:2438,H:1295,iso:'2EU1',kind:'box',top:'open',doors:{rear:end(2,1,2)},vents:0,colour:'#B0432E'},
- {id:'fr40',name:'40 ft flat rack',group:'Special',L:12192,W:2438,H:2591,iso:'42P1',kind:'flat',doors:{},vents:0,colour:'#9C4A2F',note:'No doors. Corner castings only'},
- {id:'rf20',name:'20 ft reefer',group:'Reefer',L:6058,W:2438,H:2591,iso:'22R1',kind:'box',smooth:true,reefer:true,doors:{rear:end()},vents:0,colour:'#E4E8EA'},
- {id:'rf40',name:'40 ft reefer HC',group:'Reefer',L:12192,W:2438,H:2896,iso:'45R1',kind:'box',smooth:true,reefer:true,doors:{rear:end()},vents:0,colour:'#E4E8EA'},
- {id:'be10',name:'BESS 10 ft',group:'BESS',L:2991,W:2438,H:2896,iso:'Custom',kind:'box',bess:true,doors:{right:end(2,2,4)},vents:0,colour:'#E9EDEE',note:'Battery access from one long side'},
- {id:'be20',name:'BESS 20 ft HC',group:'BESS',L:6058,W:2438,H:2896,iso:'Custom',kind:'box',bess:true,doors:{right:end(4,2,4)},vents:0,colour:'#E9EDEE',note:'4 side doors on one long side. Change the counts to match the client drawing'},
- {id:'be20d',name:'BESS 20 ft, both sides',group:'BESS',L:6058,W:2438,H:2896,iso:'Custom',kind:'box',bess:true,doors:{right:end(4,2,4),left:end(4,2,4)},vents:0,colour:'#DDE4E6',note:'Battery doors on both long sides'},
- {id:'be40',name:'BESS 40 ft HC',group:'BESS',L:12192,W:2438,H:2896,iso:'Custom',kind:'box',bess:true,doors:{right:end(8,2,4)},vents:0,colour:'#E9EDEE',note:'8 side doors on one long side'},
- {id:'ce20',name:'Bulk cement tank 20 ft',group:'Cement and tank',L:6058,W:2438,H:2591,iso:'22T-',kind:'tank',cement:true,doors:{},vents:0,colour:'#D9DEE0',note:'Pneumatic discharge. No doors, 8 corner castings'},
- {id:'cb20',name:'Bulk cement box 20 ft',group:'Cement and tank',L:6058,W:2438,H:2896,iso:'25B1',kind:'box',hatches:3,doors:{rear:end()},vents:0,colour:'#5A6B78',note:'Roof loading hatches with rear doors'},
- {id:'tk20',name:'ISO tank 20 ft',group:'Cement and tank',L:6058,W:2438,H:2591,iso:'22T6',kind:'tank',doors:{},vents:0,colour:'#E9EDEE',note:'No doors, 8 corner castings'},
- {id:'cust',name:'Custom size',group:'Custom',L:6058,W:2438,H:2591,iso:'Custom',kind:'box',doors:{rear:end()},vents:2,colour:'#2F6690',custom:true,note:'Type your own length, width, height and doors'}
+ {id:'gp20',name:'20 ft standard',group:'Dry',L:6058,W:2438,H:2591,iso:'22G1',kind:'box',doors:{rear:end()},vents:2,colour:'#1B5FD0',note:'2 doors, 2 lock bars and 4 hinges per door'},
+ {id:'hc20',name:'20 ft high cube',group:'Dry',L:6058,W:2438,H:2896,iso:'25G1',kind:'box',doors:{rear:end()},vents:2,colour:'#0E9FB5'},
+ {id:'gp40',name:'40 ft standard',group:'Dry',L:12192,W:2438,H:2591,iso:'42G1',kind:'box',doors:{rear:end()},vents:4,colour:'#EF4B36'},
+ {id:'hc40',name:'40 ft high cube',group:'Dry',L:12192,W:2438,H:2896,iso:'45G1',kind:'box',doors:{rear:end()},vents:4,colour:'#1B5FD0'},
+ {id:'hc45',name:'45 ft high cube',group:'Dry',L:13716,W:2438,H:2896,iso:'L5G1',kind:'box',doors:{rear:end()},vents:4,mid:true,colour:'#17A06B',note:'8 corner castings plus 8 intermediate castings at the 40 ft position'},
+ {id:'gp10',name:'10 ft standard',group:'Dry',L:2991,W:2438,H:2591,iso:'12G1',kind:'box',doors:{rear:end()},vents:2,colour:'#F77F1E'},
+ {id:'dd20',name:'20 ft double door',group:'Special',L:6058,W:2438,H:2591,iso:'22G1',kind:'box',doors:{rear:end(),front:end()},vents:2,colour:'#F77F1E',note:'Doors at both ends, so the locking set doubles'},
+ {id:'os20',name:'20 ft open side',group:'Special',L:6058,W:2438,H:2591,iso:'22G1',kind:'box',doors:{rear:end(),right:end(4,2,4)},fold:true,vents:0,colour:'#17A06B',note:'Rear doors plus 4 folding side doors'},
+ {id:'os40',name:'40 ft open side HC',group:'Special',L:12192,W:2438,H:2896,iso:'45G1',kind:'box',doors:{rear:end(),right:end(4,3,4)},fold:true,vents:0,colour:'#0E9FB5',note:'Side doors carry 3 lock bars each'},
+ {id:'ot20',name:'20 ft open top',group:'Special',L:6058,W:2438,H:2591,iso:'22U1',kind:'box',top:'tarp',doors:{rear:end()},vents:0,colour:'#1B5FD0'},
+ {id:'ot40',name:'40 ft open top',group:'Special',L:12192,W:2438,H:2591,iso:'42U1',kind:'box',top:'tarp',doors:{rear:end()},vents:0,colour:'#F7A51E'},
+ {id:'hh20',name:'20 ft half height',group:'Special',L:6058,W:2438,H:1295,iso:'2EU1',kind:'box',top:'open',doors:{rear:end(2,1,2)},vents:0,colour:'#EF4B36'},
+ {id:'fr40',name:'40 ft flat rack',group:'Special',L:12192,W:2438,H:2591,iso:'42P1',kind:'flat',doors:{},vents:0,colour:'#F77F1E',note:'No doors. Corner castings only'},
+ {id:'rf20',name:'20 ft reefer',group:'Reefer',L:6058,W:2438,H:2591,iso:'22R1',kind:'box',smooth:true,reefer:true,doors:{rear:end()},vents:0,colour:'#F1F4F5'},
+ {id:'rf40',name:'40 ft reefer HC',group:'Reefer',L:12192,W:2438,H:2896,iso:'45R1',kind:'box',smooth:true,reefer:true,doors:{rear:end()},vents:0,colour:'#F1F4F5'},
+ {id:'be10',name:'BESS 10 ft',group:'BESS',L:2991,W:2438,H:2896,iso:'Custom',kind:'box',bess:true,doors:{right:end(2,2,4)},vents:0,colour:'#F1F4F5',note:'Battery access from one long side'},
+ {id:'be20',name:'BESS 20 ft HC',group:'BESS',L:6058,W:2438,H:2896,iso:'Custom',kind:'box',bess:true,doors:{right:end(4,2,4)},vents:0,colour:'#F1F4F5',note:'4 side doors on one long side. Change the counts to match the client drawing'},
+ {id:'be20d',name:'BESS 20 ft, both sides',group:'BESS',L:6058,W:2438,H:2896,iso:'Custom',kind:'box',bess:true,doors:{right:end(4,2,4),left:end(4,2,4)},vents:0,colour:'#F1F4F5',note:'Battery doors on both long sides'},
+ {id:'be40',name:'BESS 40 ft HC',group:'BESS',L:12192,W:2438,H:2896,iso:'Custom',kind:'box',bess:true,doors:{right:end(8,2,4)},vents:0,colour:'#F1F4F5',note:'8 side doors on one long side'},
+ {id:'ce20',name:'Bulk cement tank 20 ft',group:'Cement and tank',L:6058,W:2438,H:2591,iso:'22T-',kind:'tank',cement:true,doors:{},vents:0,colour:'#F1F4F5',note:'Pneumatic discharge. No doors, 8 corner castings'},
+ {id:'cb20',name:'Bulk cement box 20 ft',group:'Cement and tank',L:6058,W:2438,H:2896,iso:'25B1',kind:'box',hatches:3,doors:{rear:end()},vents:0,colour:'#F7A51E',note:'Roof loading hatches with rear doors'},
+ {id:'tk20',name:'ISO tank 20 ft',group:'Cement and tank',L:6058,W:2438,H:2591,iso:'22T6',kind:'tank',doors:{},vents:0,colour:'#F1F4F5',note:'No doors, 8 corner castings'},
+ {id:'cust',name:'Custom size',group:'Custom',L:6058,W:2438,H:2591,iso:'Custom',kind:'box',doors:{rear:end()},vents:2,colour:'#1B5FD0',custom:true,note:'Type your own length, width, height and doors'}
 ];
 export const GROUPS=['Dry','BESS','Cement and tank','Reefer','Special','Custom'];
 
@@ -56,7 +56,7 @@ export function doorTotals(doors){let leaves=0,bars=0,hinges=0;for(const f in do
 export function countParts(c){const t=doorTotals(c.doors),o={};for(const k in PARTS){const p=PARTS[k];
   o[k]=k==='corner'?(c.mid?16:8):k==='hinge'?t.hinges:k==='vent'?(c.vents||0):p.per==='bar'?t.bars*p.q:p.per==='leaf'?t.leaves*p.q:0}return o}
 
-export const COLOURS=['#2F6690','#1D3F66','#3E6B5A','#C2612C','#9C4A2F','#B0432E','#D9A32B','#5A6B78','#8E9AA3','#E9EDEE'];
+export const COLOURS=['#1B5FD0','#0E9FB5','#17A06B','#F7A51E','#F77F1E','#EF4B36','#D42F5F','#17386B','#8C9BA8','#F1F4F5'];
 
 // Reads a pasted customer requirement and turns it into settings. Never guesses: what is not stated is reported back.
 export function readRequirement(txt){
@@ -83,7 +83,7 @@ export function readRequirement(txt){
  const want=[];if(/corner/.test(s))want.push('corner');if(/lock|cam|keeper|handle|door (?:hardware|accessor|gear)/.test(s))want.push(...LOCKSET);if(/hinge/.test(s))want.push('hinge');if(/gasket|seal/.test(s))want.push('gasket');if(/ventilator|vent\b|vents\b/.test(s))want.push('vent');
  if(/complete|full set|all (?:parts|accessor)/.test(s)){r.scope=Object.keys(PARTS);got.push(['Parts','Complete set'])}
  else if(want.length){r.scope=want;got.push(['Parts',[want.includes('corner')&&'corner castings',want.includes('camL')&&'door locking set',want.includes('hinge')&&'hinges',want.includes('gasket')&&'gaskets',want.includes('vent')&&'ventilators'].filter(Boolean).join(', ').replace(/^./,q=>q.toUpperCase())])}else miss.push('Which parts Castora supplies');
- const col={blue:'#2F6690',navy:'#1D3F66',green:'#3E6B5A',orange:'#C2612C',brown:'#9C4A2F',red:'#B0432E',yellow:'#D9A32B',grey:'#8E9AA3',gray:'#8E9AA3',white:'#E9EDEE'};for(const k in col)if(new RegExp('\\b'+k+'\\b').test(s)){r.colour=col[k];got.push(['Colour',k[0].toUpperCase()+k.slice(1)]);break}
+ const col={blue:'#1B5FD0',navy:'#17386B',green:'#17A06B',orange:'#F77F1E',brown:'#9C4A2F',red:'#EF4B36',yellow:'#F7A51E',teal:'#0E9FB5',grey:'#8C9BA8',gray:'#8C9BA8',white:'#F1F4F5'};for(const k in col)if(new RegExp('\\b'+k+'\\b').test(s)){r.colour=col[k];got.push(['Colour',k[0].toUpperCase()+k.slice(1)]);break}
  if(!r.colour)miss.push('Paint colour or RAL');
  if(!/scw ?4[89]0|q3[45]5|grade|material/.test(s))miss.push('Steel grade for castings');
  if(!/deliver|dispatch|by \d|week|month|urgent/.test(s))miss.push('Delivery date and place');

@@ -72,7 +72,7 @@ export function buildContainer(c,D,mats,opt){
    if(!isEnd){const gx=o.mode==='fold'?(i===1?-span/2+1.5*span/n:span/2-1.5*span/n):o.ux+cx;c.bess?decal(body,lwid,hh,pr,cx,0,z-.0014,-gx,lyD-y0):decal(body,lwid-.16,hh-.16,pr,cx,.08,z-.006,-gx,lyD-y0-.08)}
    if(isEnd&&f==='rear'&&s<0&&opt.mark){const m=new T.Mesh(new T.PlaneGeometry(.5,.5),opt.mark);m.position.set(cx-.02,hh*.86,z+.002);body.add(m);m.userData.logo=true}
    // gasket
-   add('gasket',body,V(cx,hh/2,z-.05),{geo:BUILD.gasket(D.gasket,{w:lwid-.004,h:hh-.004}),dir:V(0,0,-.3),order:2}).userData.anchor=V(-s*(lwid/2-.02),hh*.22,0);
+   add('gasket',body,V(cx,hh/2,z-.024-D.gasket.thickness/2000),{geo:BUILD.gasket(D.gasket,{w:lwid+.026,h:hh+.026}),dir:V(0,0,.34),order:2}).userData.anchor=V(-s*(lwid/2-.02),hh*.22,0);
    // hinges
    for(let k=0;k<d.hinges;k++){const y=hh*(.09+.82*(d.hinges>1?k/(d.hinges-1):.5));add('hinge',body,V(s*.004,y,z+.03),{sx:s,dir:V(-s*.22,0,.16),order:1})}
    // lock bars
@@ -122,8 +122,10 @@ export function buildContainer(c,D,mats,opt){
   if(c.cement){for(let i=0;i<3;i++){const x=(i-1)*TL/3.1;top.push(cyl(.36,.06,.2,x,.24,0,28))}top.push(cyl(.05,.05,TL*.95,0,.13,.0,16).rotateZ(0));const pipe=cyl(.05,.05,L-.2,0,0,0,16);pipe.rotateZ(Math.PI/2);pipe.translate(.05,.15,.5);top.pop();top.push(pipe);const fl=cyl(.09,.09,.03,0,0,0,20);fl.rotateZ(Math.PI/2);fl.translate(L/2-.06,.15,.5);top.push(fl)}else{const v=cyl(.07,.07,.22,0,0,0,20);v.rotateZ(Math.PI/2);v.translate(L/2-.2,.34,0);top.push(v)}
   st(merge(top),opt.steel,root,.32,V(0,2.4,0));
   for(const sz of[1,-1]){const nx=24,ny=16,pos=[],nor=[],uv=[],id=[];const th=lh/r/2;for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const u=i/nx,v=j/ny,t=(v-.5)*2*th;pos.push(sz*(u-.5)*lw,cy+Math.sin(t)*(r+.004),sz*Math.cos(t)*(r+.004));nor.push(0,Math.sin(t),sz*Math.cos(t));uv.push(u,v)}for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i;id.push(a,a+1,a+nx+2,a,a+nx+2,a+nx+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(id);const m=new T.Mesh(g,logo.mat);m.userData.logo=true;m.renderOrder=2;root.add(m)}}
+ // --- rest position of every painted point, so liveries run straight across walls and doors
+ root.updateMatrixWorld(true);root.traverse(o=>{if(!o.isMesh||(o.material!==paint&&o.material!==opt.paint2))return;const p=o.geometry.attributes.position,a=new Float32Array(p.count*3),v=V();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);a[i*3]=v.x;a[i*3+1]=v.y;a[i*3+2]=v.z}o.geometry.setAttribute('aR',new T.BufferAttribute(a,3))});
  // --- motion
- const api={root,parts,leaves,struct,bars,L,W,H,c,open:0,ex:0,build:1,
+ const api={brandHalf:lw/2,root,parts,leaves,struct,bars,L,W,H,c,open:0,ex:0,build:1,
   setDoors(t){api.open=t;const a=Math.min(1,t/.22),b=Math.max(0,(t-.16)/.84),e=b*b*(3-2*b);for(const q of bars)q.g.rotation.y=-q.s*a*1.45;for(const o of leaves){if(!o)continue;const end=o.f==='rear'||o.f==='front';o.pv.rotation.y=o.mode==='fold'?o.s*e*2.75:-o.s*e*(end?1.95:c.fold?1.7:1.75)}},
   setExplode(t){api.ex=t;const p=Math.min(1,t/.62),w=Math.max(0,(t-.55)/.45);const e=p*p*(3-2*p),e2=w*w*(3-2*w);for(const m of parts){const u=m.userData;u.exv=e;}for(const m of struct){const u=m.userData;if(!u.asm)continue;m.position.copy(u.home).addScaledVector(u.asm.ex,e2)}api.place()},
   place(){for(const m of parts){const u=m.userData;m.position.copy(u.home).addScaledVector(u.dir,(u.exv||0)*(u.k===undefined?1:u.k)).add(u.off)}},
