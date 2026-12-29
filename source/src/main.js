@@ -9,6 +9,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc
 $('#logo').src=horizURL;$('#loadMark').src=markURL;
 const baseDims=()=>Object.fromEntries(Object.entries(PARTS).map(([k,p])=>[k,{...p.d}]));
 const S={c:clone(CONTAINERS[0]),D:baseDims(),qty:1,colour:CONTAINERS[0].colour,client:'',tagline:'',logo:null,cutBg:true,brandMode:'both',ink:'auto',logoScale:1,flat:true,scope:new Set(Object.keys(PARTS)),spot:false,mood:'sunset',livery:'plain',accent:'auto',code:true,v:3,req:'',grade:'',delivery:'',group:'Dry'};
+// Client logo that is on the container when the studio opens. Uploading another logo replaces it; set PRESET to null to switch this off.
+const PRESET={logo:'brands/lineage-power.png',brandMode:'logo'};
 const KEY='castora-studio-1';const pack=()=>({...S,scope:[...S.scope]});const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(pack()))}catch(e){try{localStorage.setItem(KEY,JSON.stringify({...pack(),logo:null}))}catch(e2){}}};
 const unpack=o=>{if(!o||!o.c||!o.c.doors||!(o.c.L>500))return false;const D=baseDims();for(const k in D)if(o.D&&o.D[k])for(const q in D[k])if(+o.D[k][q]>0)D[k][q]=+o.D[k][q];if(!o.v){const old={'#2F6690':'#1B5FD0','#1D3F66':'#17386B','#3E6B5A':'#17A06B','#C2612C':'#F77F1E','#9C4A2F':'#EF4B36','#B0432E':'#EF4B36','#D9A32B':'#F7A51E','#5A6B78':'#1B5FD0','#8E9AA3':'#8C9BA8'};o.colour=old[String(o.colour).toUpperCase()]||(/^#[DE]/i.test(o.colour)?'#F1F4F5':o.colour);o.v=2}if(o.v<3){o.livery='plain';o.mood='sunset';o.v=3}Object.assign(S,o,{D,scope:new Set((o.scope||Object.keys(PARTS)).filter(k=>PARTS[k])),qty:Math.max(1,+o.qty||1)});return true};
 let toastT;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3200)};
@@ -118,6 +120,7 @@ $('#bVideo').onclick=()=>{let ra='16:9',q='1080',snd=true;const base={'16:9':[16
 
 // ---------- start ----------
 (async()=>{let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(old)try{unpack(old)}catch(e){}
+ if(PRESET&&!S.logo){S.logo=PRESET.logo;if(!S.client)S.brandMode=PRESET.brandMode}
  try{sim=createSim($('#gl'),$('#over'),S,hooks)}catch(e){document.body.classList.remove('loading');document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:200;display:grid;place-content:center;padding:30px;text-align:center;background:#ffc22e">This device cannot show 3D. Open the studio in a recent version of Chrome, Edge or Safari.</div>');return}
  window.studio={pics:()=>pics,sim,S,createFilm,encodeFilm,composeImage,DUR,score,pick,readRequirement};
  sim.setMood(S.mood);const fonts=document.fonts?Promise.all(['800 40px "Archivo Wide"','600 20px "IBM Plex Sans"','400 20px "IBM Plex Sans"'].map(f=>document.fonts.load(f))).catch(()=>{}):0;await Promise.race([Promise.all([fonts,brandReady()]),new Promise(r=>setTimeout(r,4000))]);
